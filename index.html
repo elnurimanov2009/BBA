@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090d18">
   <meta name="description" content="Ball Battle Arena — offline arena oyunu, fərdi toplar və mağaza.">
-  <title>Ball Battle Arena 0.3</title>
+  <title>Ball Battle Arena 0.4</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,7 +16,7 @@
       </a>
       <div class="top-actions">
         <div class="coin-pill">🪙 <b id="coinBalance">0</b></div>
-        <div class="status">OFFLINE <i></i> PROTOTİP 0.3</div>
+        <div class="status">OFFLINE <i></i> PROTOTİP 0.4</div>
       </div>
     </header>
 
@@ -39,7 +39,7 @@
           <div class="preview-arena" id="menuArenaPreview" aria-label="Seçilmiş arena"></div>
           <div><span class="mini-label">ARENA</span><b id="equippedArenaName">Neon Grid</b></div>
         </div>
-        <p class="player-greeting">Salam, <b id="menuPlayerName">Oyunçu</b>!</p>
+        <p class="player-greeting">Salam, <b id="menuPlayerName"></b>!</p>
         <button id="startButton" class="primary-button">OYUNA BAŞLA <span>→</span></button>
         <div class="menu-buttons">
           <button id="shopButton" class="menu-tile"><span>🛒</span><b>MAĞAZA</b><small>Toplar və arenalar</small></button>
@@ -70,9 +70,9 @@
     <section id="settingsScreen" class="screen sub-screen hidden">
       <p class="eyebrow">OYUN TƏCRÜBƏSİ</p><h2>AYARLAR</h2>
       <div class="settings-panel">
-        <h3>OYUNÇU PROFİLİ</h3>
-        <label class="field-label" for="playerName">Oyunçu adı</label>
-        <div class="inline-field"><input id="playerName" maxlength="16" autocomplete="nickname" placeholder="Adını yaz"><button id="saveProfileButton" class="small-button">YADDA SAXLA</button></div>
+        <h3>ŞƏXSİ PROFİL</h3>
+        <label class="field-label" for="playerName">Sənin adın</label>
+        <div class="inline-field"><input id="playerName" maxlength="16" autocomplete="nickname" placeholder="Adını özün yaz"><button id="saveProfileButton" class="small-button">YADDA SAXLA</button></div>
         <div class="profile-image-area">
           <div class="profile-image-heading"><b>ÖZ ŞƏKLİNİ TOPA QOY</b><small>Top həmişə dairəvi qalır.</small></div>
           <label class="file-button" for="localImageInput">KOMPÜTERDƏN ŞƏKİL SEÇ</label>
@@ -81,6 +81,12 @@
           <div class="inline-field"><input id="imageUrlInput" type="url" inputmode="url" placeholder="https://..." autocomplete="url"><button id="applyImageUrl" class="small-button">İSTİFADƏ ET</button></div>
           <div class="image-actions"><button id="clearImageButton" class="text-button compact-text-button">ŞƏKLİ SİL</button><span id="profileStatus" class="status-message" role="status">Naxış seçmək üçün şəkil əlavə et.</span></div>
           <p class="settings-note">Kompüterdən seçilən şəkil kiçildilir və bu brauzerdə yadda saxlanır. Brauzer məlumatları silinsə, şəkil də silinə bilər.</p>
+        </div>
+
+        <div class="bot-image-area">
+          <h3>BOTLARIN ŞƏKİLLƏRİ</h3>
+          <p class="settings-note">Hər offline bot üçün kompüterdən ayrıca şəkil seç. Toplar oyunda dairəvi görünəcək və şəkillər bu brauzerdə saxlanacaq.</p>
+          <div id="botImageSettings" class="bot-image-grid"></div>
         </div>
 
         <h3 class="settings-section-title">SƏS</h3>
@@ -107,11 +113,12 @@
         <canvas id="arena" aria-label="Topların mübarizə apardığı arena"></canvas>
         <div class="arena-vignette"></div>
       </div>
+      <p id="powerUpStatus" class="power-up-status" aria-live="polite">Mərkəzdə çıxan gücləndirməni götür.</p>
       <div class="game-bottom">
         <div class="legend" id="legend"></div>
         <button id="restartButton" class="secondary-button">YENİDƏN BAŞLA ↻</button>
       </div>
-      <p class="hint">Toplar avtomatik hərəkət edir. Daha sürətli top toqquşmada rəqibə 1 can zərər verir.</p>
+      <p class="hint">Toplar avtomatik hərəkət edir. Mərkəzdəki ⚡ sürətləndirir, ▼ yavaşıdır, + böyüdür, − balacalaşdırır. Güc 6 saniyə qalır.</p>
     </section>
 
     <section id="resultScreen" class="screen result-screen hidden">
