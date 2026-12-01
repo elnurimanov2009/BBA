@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <title>Ball Battle Arena</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Ball Battle Arena">
+        <span class="brand-mark">●</span><span>BALL BATTLE <small>ARENA</small></span>
+      </a>
+      <div class="top-actions">
+        <div class="coin-pill">🪙 <b id="coinBalance">0</b></div>
+        <div class="status">OFFLINE <i></i> PROTOTİP 0.2</div>
+      </div>
+    </header>
+
+    <section id="menuScreen" class="screen menu-screen">
+      <div class="hero">
+        <p class="eyebrow">SONUNCU QALAN QALİBDİR</p>
+        <h1>BALL<br><span>BATTLE</span></h1>
+        <p class="intro">Altı top. Bir arena. Yalnız biri qalacaq.</p>
+        <div class="hero-stats">
+          <div><b>6</b><span>İŞTİRAKÇI</span></div>
+          <div><b>3</b><span>CAN / TOP</span></div>
+          <div><b>2500</b><span>COIN / OYUN</span></div>
+        </div>
+      </div>
+      <div class="menu-panel">
+        <div class="panel-heading"><h2>OYUN MƏRKƏZİ</h2><span class="online-tag">OFFLINE</span></div>
+        <div class="equipped-preview">
+          <div class="preview-ball" id="menuBallPreview"></div>
+          <div><span class="mini-label">SEÇİLMİŞ TOP</span><b id="equippedBallName">Classic</b></div>
+          <div class="preview-arena" id="menuArenaPreview"></div>
+          <div><span class="mini-label">ARENA</span><b id="equippedArenaName">Neon Grid</b></div>
+        </div>
+        <button id="startButton" class="primary-button">OYUNA BAŞLA <span>→</span></button>
+        <div class="menu-buttons">
+          <button id="shopButton" class="menu-tile"><span>🛒</span><b>MAĞAZA</b><small>Toplar və arenalar</small></button>
+          <button id="settingsButton" class="menu-tile"><span>⚙️</span><b>AYARLAR</b><small>Oyun parametrləri</small></button>
+        </div>
+        <div class="rules compact-rules">
+          <div><span>İŞTİRAKÇI</span><b>1 oyunçu + 5 bot</b></div>
+          <div><span>İDARƏETMƏ</span><b>Avtomatik fizika</b></div>
+        </div>
+        <p class="tiny-note">Offline prototip • İnternet tələb olunmur</p>
+      </div>
+    </section>
+
+    <section id="shopScreen" class="screen sub-screen hidden">
+      <div class="sub-heading">
+        <div><p class="eyebrow">GÖRÜNÜŞÜNÜ DƏYİŞ</p><h2>MAĞAZA</h2></div>
+        <div class="coin-large">🪙 <b id="shopCoinBalance">0</b></div>
+      </div>
+      <div class="shop-tabs">
+        <button class="shop-tab active" data-tab="balls">TOP SKİNLƏRİ</button>
+        <button class="shop-tab" data-tab="arenas">ARENA SKİNLƏRİ</button>
+      </div>
+      <div id="shopItems" class="shop-grid"></div>
+      <button id="shopBackButton" class="secondary-button back-button">← ANA MENYU</button>
+    </section>
+
+    <section id="settingsScreen" class="screen sub-screen hidden">
+      <p class="eyebrow">OYUN TƏCRÜBƏSİ</p><h2>AYARLAR</h2>
+      <div class="settings-panel">
+        <div class="setting-row"><div><b>Arena kiçilmə sürəti</b><small>Arena oyun boyu tədricən kiçiləcək</small></div><span>YAVAŞ</span></div>
+        <div class="setting-row"><div><b>Oyun rejimi</b><small>Bir oyunçu və beş bot</small></div><span>OFFLINE</span></div>
+        <div class="setting-row"><div><b>Mükafat</b><small>Hər tamamlanan oyun üçün</small></div><span>🪙 2500</span></div>
+        <p class="settings-note">Bu prototipdə ayarlar məlumat xarakterlidir. Gələcək versiyada səs və digər seçimlər əlavə ediləcək.</p>
+      </div>
+      <button id="settingsBackButton" class="secondary-button back-button">← ANA MENYU</button>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen hidden">
+      <div class="game-heading">
+        <div><p class="eyebrow">CANLI ARENA</p><h2>MÜBARİZƏ BAŞLADI</h2></div>
+        <div class="round-info"><span>QALAN TOPLAR</span><b id="remainingCount">6 / 6</b></div>
+      </div>
+      <div class="arena-wrap" id="arenaWrap">
+        <canvas id="arena" aria-label="Topların mübarizə apardığı arena"></canvas>
+        <div class="arena-vignette"></div>
+      </div>
+      <div class="game-bottom">
+        <div class="legend" id="legend"></div>
+        <button id="restartButton" class="secondary-button">YENİDƏN BAŞLA ↻</button>
+      </div>
+      <p class="hint">Toplar avtomatik hərəkət edir. Daha sürətli top toqquşmada rəqibə 1 can zərər verir.</p>
+    </section>
+
+    <section id="resultScreen" class="screen result-screen hidden">
+      <p class="eyebrow">OYUN BAŞA ÇATDI</p>
+      <div class="winner-orb" id="winnerOrb"></div>
+      <h2 id="resultTitle">QALİB!</h2>
+      <p id="resultText">Sonuncu top arenada qaldı.</p>
+      <div class="reward-box">🪙 <b>+2500 COIN</b><small>Mükafat balansına əlavə edildi</small></div>
+      <button id="playAgainButton" class="primary-button">YENİDƏN OYNA <span>↻</span></button>
+      <button id="resultShopButton" class="secondary-button result-shop-button">MAĞAZAYA KEÇ</button>
+      <button id="menuButton" class="text-button">ANA MENYUYA QAYIT</button>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
